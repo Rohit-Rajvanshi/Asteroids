@@ -53,8 +53,12 @@ def main():
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
-
-
+        for astr in asteroids:
+            for bullet_hit in shots:
+                if  astr.collides_with(bullet_hit) == True:
+                    log_event("asteroid_shot")
+                    astr.split()
+                    pygame.sprite.Sprite.kill(bullet_hit)
 
         
 
